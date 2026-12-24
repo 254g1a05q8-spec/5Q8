@@ -1,1 +1,158 @@
-Hello OS Lab
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <dirent.h>
+
+int main(int argc, char *argv[])
+{
+    DIR *dir;
+    struct dirent *entry;
+    FILE *fp, *src, *dest;
+    char line[1000];
+    char ch;
+    int choice;
+
+    printf("UNIX COMMAND SIMULATION\n");
+    printf("1. ls\n");
+    printf("2. cp\n");
+    printf("3. grep\n");
+    printf("4. touch\n");
+    printf("5. cat\n");
+
+    printf("Enter your choice: ");
+    scanf("%d", &choice);
+
+    switch(choice)
+    {
+        case 1:
+            dir = opendir(".");
+            if(dir == NULL)
+            {
+                printf("Directory cannot be opened");
+                break;
+            }
+
+            printf("Files in current directory:\n");
+            while((entry = readdir(dir)) != NULL)
+            {
+                printf("%s\n", entry->d_name);
+            }
+            closedir(dir);
+            break;
+
+        case 2:
+        {
+            char source[100], destination[100];
+
+            printf("Enter source file: ");
+            scanf("%99s", source);
+
+            printf("Enter destination file: ");
+            scanf("%99s", destination);
+
+            src = fopen(source, "r");
+            if(src == NULL)
+            {
+                printf("Source file not found");
+                break;
+            }
+
+            dest = fopen(destination, "w");
+            if(dest == NULL)
+            {
+                printf("Cannot create destination file");
+                fclose(src);
+                break;
+            }
+
+            while((ch = fgetc(src)) != EOF)
+            {
+                fputc(ch, dest);
+            }
+
+            printf("File copied successfully");
+            fclose(src);
+            fclose(dest);
+            break;
+        }
+
+        case 3:
+        {
+            char filename[100], word[100];
+
+            printf("Enter file name: ");
+            scanf("%99s", filename);
+
+            printf("Enter word to search: ");
+            scanf("%99s", word);
+
+            fp = fopen(filename, "r");
+            if(fp == NULL)
+            {
+                printf("File not found");
+                break;
+            }
+
+            while(fgets(line, sizeof(line), fp) != NULL)
+            {
+                if(strstr(line, word) != NULL)
+                {
+                    printf("%s", line);
+                }
+            }
+
+            fclose(fp);
+            break;
+        }
+
+        case 4:
+        {
+            char filename[100];
+
+            printf("Enter file name: ");
+            scanf("%99s", filename);
+
+            fp = fopen(filename, "a");
+            if(fp == NULL)
+            {
+                printf("File cannot be created");
+                break;
+            }
+
+            printf("File created successfully");
+            fclose(fp);
+            break;
+        }
+
+        case 5:
+        {
+            char filename[100];
+
+            printf("Enter file name: ");
+            scanf("%99s", filename);
+
+            fp = fopen(filename, "r");
+            if(fp == NULL)
+            {
+                printf("File not found");
+                break;
+            }
+
+            printf("File contents:\n");
+            while((ch = fgetc(fp)) != EOF)
+            {
+                putchar(ch);
+            }
+
+            fclose(fp);
+            break;
+        }
+
+        default:
+            printf("Invalid choice");
+    }
+
+    return 0;
+}
+

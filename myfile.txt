@@ -1,1 +1,41 @@
-hello
+# EXPERIMENT 1
+## UNIX commands
+## ls
+![output](exp1b/Images/1.png)
+## man ls
+![output](exp1b/Images/3.png)
+## pwd
+![output](exp1b/Images/4.png)
+## man pwd
+![output](exp1b/Images/6.png)
+## cd exp1b
+![output](exp1b/Images/8.png)
+## ls
+![output](exp1b/Images/8.png)
+## nano list.c
+![output](exp1b/Images/9.png)
+## gcc cp. -o cp2
+![output](exp1b/Images/9.png)
+## ./cp2 list.c copy.c
+![output](exp1b/Images/9.png)
+## ./cp2 list.c copy.c
+![output](exp1b/Images/10.png)
+## cat list.c
+![output](exp1b/Images/12.png)
+## cat copy.c
+![output](exp1b/Images/13.png)
+## cat copy.c
+![output](exp1b/Images/14.png)
+## ls
+![output](exp1b/Images/15.png)
+## cat grep.c
+![output](exp1b/Images/17.png)
+![output](exp1b/Images/18.png)
+## gcc grep.c -o grep2
+![output](exp1b/Images/19.png)
+## ./grep2 printf grep.c
+![output](exp1b/Images/19.png)
+## ./ls2
+![output](exp1b/Images/20.png)
+
+
