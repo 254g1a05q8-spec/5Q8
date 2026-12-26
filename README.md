@@ -6,7 +6,7 @@ int main() {
     struct dirent *e;
     d = opendir(".");
     if (d == NULL) {
-        printf("Directory open cheyalekapoyanu\n");
+        printf("Directory open not found\n");
         return 1;
     }
     while ((e = readdir(d)) != NULL)
