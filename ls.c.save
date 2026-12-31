@@ -1,0 +1,9 @@
+include <dirent.h>
+int main() {
+DIR _d=opendir(".")
+struct dirent _e;
+while ((e=readdir(d))!=NULL)
+printf("%s\n",e->d_name);
+closedir(d);
+}
+
